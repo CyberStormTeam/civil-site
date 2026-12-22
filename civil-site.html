@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سازه‌برتر | مهندسی و ساخت</title>
+<meta name="claude:search" content="سایت چندصفحه‌ای فارسی با مقالات عمرانی برای یک شرکت عمرانی با ساختمان و جرثقیل سه‌بعدی که مرحله‌به‌مرحله ساخته می‌شود، نقشه‌های SVG متحرک و کارت‌های سه‌بعدی پروژه.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf2fb;--card:#fff;--ink:#0b2340;--line:#2a6fb8;--grid:#2a6fb81c;--sun:#ffb800;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071a30;--card:#0d2746;--ink:#eaf3ff;--line:#7dbcf5;--grid:#7dbcf517;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#071a30;--card:#0d2746;--ink:#eaf3ff;--line:#7dbcf5;--grid:#7dbcf517;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0)}
+body{font:400 17px/2 Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);overflow-x:hidden}
+.w{width:min(1120px,92%);margin:auto}
+h1,h2,h3{font-family:Lalezar,Tahoma,sans-serif;font-weight:400;line-height:1.4}
+h1{font-size:clamp(2.6rem,7vw,5.2rem)}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:24px}
+h3{font-size:1.6rem}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;flex-wrap:wrap;gap:10px}
+nav b{font:1.8rem Lalezar}
+a{color:inherit;text-decoration:none}
+nav div{display:flex;gap:22px}
+.btn{display:inline-block;background:var(--sun);color:#10233d;border:0;border-radius:4px;padding:10px 26px;font:700 1rem Vazirmatn,Tahoma;cursor:pointer;box-shadow:0 5px 0 #a97800;transition:.15s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a97800}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:20px;min-height:600px}
+.hero p{margin:14px 0 26px;max-width:42ch}
+#stage{height:540px;cursor:grab;touch-action:pan-y}
+.ctl{display:block;text-align:center}
+.ctl input{width:100%;accent-color:var(--sun)}
+section{padding:80px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.srv{border-top:3px solid var(--line);padding-top:16px}
+svg{display:block;max-width:100%;fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.draw *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease}
+.draw.on *{stroke-dashoffset:0}
+.card{background:var(--card);padding:24px;border-radius:6px;border:1px solid var(--grid);transform-style:preserve-3d;transition:transform .15s;box-shadow:-12px 14px 0 var(--grid)}
+.card svg,.card h3{transform:translateZ(45px)}
+ol{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ol li{counter-increment:s;border-top:2px dashed var(--line);padding:18px 0 0 24px}
+ol li:before{content:counter(s,persian);font:3rem Lalezar;color:var(--line)}
+form{display:grid;gap:14px;max-width:560px}
+input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 14px}
+[data-page]:not(.show){display:none!important}
+section[data-page],.post{min-height:60vh}
+.post{max-width:760px;padding:40px 0}.post h3{margin-top:24px}.post>a{color:var(--line)}
+nav a[aria-current]{border-bottom:3px solid var(--sun)}
+footer{padding:30px 0;border-top:1px solid var(--line);text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr}#stage{height:400px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="w"><b>سازه‌برتر</b><div><a href="#home">خانه</a><a href="#services">خدمات</a><a href="#projects">پروژه‌ها</a><a href="#articles">مقالات</a><a href="#contact">تماس</a></div></nav>
+<header class="w hero" data-page="home">
+<div><h1>از خط روی نقشه<br>تا سقف بالای سر</h1><p>طراحی، محاسبه و اجرای ساختمان، پل و زیرساخت. اسلایدر را بکشید و ببینید پروژه چطور قد می‌کشد؛ مدل را هم می‌توانید بچرخانید.</p><a class="btn" href="#contact">درخواست مشاوره</a></div>
+<div><div id="stage" role="img" aria-label="مدل سه‌بعدی ساختمان در حال ساخت"></div>
+<label class="ctl">پیشرفت ساخت: <b id="pct"></b><input id="rng" type="range" min="0" max="100" value="0" dir="ltr"></label></div>
+</header>
+
+<section class="w" data-page="services"><h2>چه کاری انجام می‌دهیم</h2><div class="grid">
+<div class="srv"><svg class="draw" viewBox="0 0 200 110"><path pathLength="1" d="M20 100H180M40 100V20H160V100M40 47H160M40 74H160M80 20V100M120 20V100M40 47L80 20M120 100L160 74"/></svg><h3>ساختمان و سازه</h3><p>طراحی و اجرای اسکلت بتنی و فولادی، از گودبرداری تا تحویل.</p></div>
+<div class="srv"><svg class="draw" viewBox="0 0 200 110"><path pathLength="1" d="M10 70H190M50 15V100M150 15V100M10 70L50 15Q100 100 150 15L190 70M75 46V70M100 57V70M125 46V70"/></svg><h3>پل و راه</h3><p>پل‌سازی، راه‌سازی و زیرسازی با کنترل کیفیت در هر لایه.</p></div>
+<div class="srv"><svg class="draw" viewBox="0 0 200 110"><path pathLength="1" d="M100 10a45 45 0 1 0 .1 0M100 2V22M100 88V108M47 55H67M133 55H153M100 55L124 34"/></svg><h3>نظارت و مقاوم‌سازی</h3><p>ارزیابی سازه‌های موجود، طرح بهسازی لرزه‌ای و نظارت کارگاهی.</p></div>
+</div></section>
+
+<section class="w" data-page="projects"><h2>نمونه پروژه‌ها</h2><div class="grid">
+<article class="card"><svg viewBox="0 0 200 130"><path d="M60 120V35L100 15L140 35V120L100 135ZM100 15M60 35L100 55L140 35M100 55V130M60 60L100 80L140 60M60 85L100 105L140 85"/></svg><h3>برج مسکونی باران</h3><p>اسکلت بتنی، پانزده طبقه</p></article>
+<article class="card"><svg viewBox="0 0 200 130"><path d="M5 60L150 40L195 55L50 80ZM50 80V92L195 66V55M5 60V72L50 92M45 85Q70 45 100 78Q125 40 160 68M45 85V120M100 78V112M160 68V100"/></svg><h3>پل رودخانه</h3><p>عرشه‌ی بتنی با دو دهانه‌ی قوسی</p></article>
+<article class="card"><svg viewBox="0 0 200 130"><path d="M15 80L100 40L185 80L100 120ZM15 80V55L100 15L185 55V80M15 55L100 95L185 55M100 95V120M55 36L140 75M55 75L140 36"/></svg><h3>سوله‌ی صنعتی</h3><p>سازه‌ی فولادی با دهانه‌ی بلند</p></article>
+</div></section>
+
+<section class="w" data-page="home"><h2>مسیر هر پروژه</h2><ol>
+<li><h3>شناخت زمین</h3>بازدید، نقشه‌برداری و آزمایش خاک</li>
+<li><h3>طراحی</h3>معماری، محاسبات و برآورد هزینه</li>
+<li><h3>اجرا</h3>ساخت مرحله‌ای با گزارش پیشرفت</li>
+<li><h3>تحویل</h3>کنترل نهایی، مدارک و پشتیبانی</li></ol></section>
+
+<section class="w" data-page="contact"><h2>پروژه‌تان را تعریف کنید</h2>
+<form id="f"><input required placeholder="نام شما" aria-label="نام شما"><input required type="tel" placeholder="شماره تماس" aria-label="شماره تماس"><textarea rows="4" placeholder="درباره‌ی پروژه" aria-label="درباره‌ی پروژه"></textarea><button class="btn">ارسال درخواست</button><p id="ok" role="status"></p></form></section>
+<section class="w" data-page="articles"><h2>مقالات</h2><div class="grid">
+<a class="card" href="#article-concrete"><h3>عمل‌آوری بتن</h3><p>چرا روزهای بعد از بتن‌ریزی سرنوشت‌سازند؟</p></a>
+<a class="card" href="#article-soil"><h3>شناسایی خاک</h3><p>پیش از طراحی پی چه باید بدانیم؟</p></a>
+<a class="card" href="#article-quake"><h3>مقاوم‌سازی لرزه‌ای</h3><p>ساختمان قدیمی را چطور ایمن‌تر کنیم؟</p></a>
+</div></section>
+
+<article class="w post" data-page="article-concrete"><a href="#articles">بازگشت به مقالات</a><h2>عمل‌آوری بتن</h2>
+<p>بتن با «خشک شدن» سفت نمی‌شود. مقاومت آن از واکنش سیمان با آب (هیدراتاسیون) می‌آید و اگر آب سطح زود تبخیر شود، این واکنش ناقص می‌ماند. نتیجه، ترک‌های سطحی، پوکی و دوام کمتر است.</p>
+<h3>چه باید کرد؟</h3><p>سطح بتن را از همان ساعات اول مرطوب نگه دارید: با آب‌پاشی منظم، گونی خیس، پوشش پلاستیکی یا مواد عمل‌آوری. برای سیمان معمولی حدود هفت روز حداقلی رایج است، اما مدت دقیق به نوع سیمان، دما و مشخصات پروژه بستگی دارد.</p>
+<h3>هوای سرد و گرم</h3><p>در سرما باید از یخ‌زدن بتن تازه جلوگیری کرد و آن را پوشاند. در گرما و باد، سایه‌بان و بتن‌ریزی در ساعات خنک کمک می‌کند. افزودن آب اضافه به مخلوط برای روان‌تر شدن، مقاومت را پایین می‌آورد.</p></article>
+
+<article class="w post" data-page="article-soil"><a href="#articles">بازگشت به مقالات</a><h2>شناسایی خاک</h2>
+<p>دو زمین همسایه می‌توانند رفتار متفاوتی داشته باشند. مطالعات ژئوتکنیک نشان می‌دهد زیر پای ساختمان چه لایه‌هایی هست و هر کدام چقدر بار تحمل می‌کنند.</p>
+<h3>چه چیزهایی بررسی می‌شود؟</h3><p>با حفر گمانه یا چاهک، نمونه‌برداری و آزمایش‌های محلی و آزمایشگاهی، جنس خاک، تراز آب زیرزمینی، ظرفیت باربری و میزان نشست برآورد می‌شود. خطرهایی مانند روانگرایی، تورم یا رمبندگی خاک هم بررسی می‌شوند.</p>
+<h3>اثر بر طراحی</h3><p>نتیجه تعیین می‌کند پی منفرد، نواری، گسترده یا شمع مناسب است و گود چگونه باید پایدار بماند. هزینه‌ی این مطالعه معمولاً بسیار کمتر از اصلاح پی پس از ساخت است.</p></article>
+
+<article class="w post" data-page="article-quake"><a href="#articles">بازگشت به مقالات</a><h2>مقاوم‌سازی لرزه‌ای</h2>
+<p>ایران کشوری لرزه‌خیز است و بسیاری از ساختمان‌های قدیمی با ضوابط امروزی ساخته نشده‌اند. معیار اصلی طراحی ساختمان‌های جدید در برابر زلزله، استاندارد ۲۸۰۰ است.</p>
+<h3>اول ارزیابی</h3><p>مهندس سازه نقشه‌ها، کیفیت مصالح، اتصالات و ترک‌ها را بررسی می‌کند. طبقه‌ی نرم (مثلاً همکف بدون دیوار) و اتصالات ضعیف از مشکلات رایج‌اند.</p>
+<h3>روش‌های رایج</h3><p>افزودن دیوار برشی یا مهاربند، ژاکت بتنی یا فولادی ستون‌ها، الیاف FRP و تقویت پی. انتخاب روش باید بر اساس محاسبه باشد؛ تقویت نابه‌جا می‌تواند وضعیت را بدتر کند.</p></article>
+
+<footer>سازه‌برتر، نمونه‌ی نمایشی</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')));
+document.querySelectorAll('.draw').forEach(e=>io.observe(e));
+document.querySelectorAll('.card').forEach(c=>{c.onpointermove=e=>{if(calm)return;const r=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*18}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*18}deg)`};c.onpointerleave=()=>c.style.transform=''});
+$('#f').onsubmit=e=>{e.preventDefault();$('#ok').textContent='این فرم نمایشی است و هنوز پیامی ارسال نمی‌کند.'};
+
+function route(){let h=location.hash.slice(1)||'home';if(!document.querySelector(`[data-page="${CSS.escape(h)}"]`))h='home';
+document.querySelectorAll('[data-page]').forEach(e=>e.classList.toggle('show',e.dataset.page===h));
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+(h.startsWith('article')?'articles':h)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+const rng=$('#rng'),stage=$('#stage');let auto=!calm,p=calm?100:0;
+rng.oninput=()=>{auto=false;p=+rng.value};
+function label(){$('#pct').textContent=Math.round(p).toLocaleString('fa')+'٪';rng.value=p}
+label();
+try{
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;stage.append(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(38,1,.1,100),G=new THREE.Group();S.add(G);
+S.add(new THREE.HemisphereLight(0xffffff,0x35506e,.85));
+const L=new THREE.DirectionalLight(0xffffff,.7);L.position.set(6,12,8);L.castShadow=true;Object.assign(L.shadow.camera,{left:-9,right:9,top:12,bottom:-9});S.add(L);
+const mat=(c,o)=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+const concrete=mat(0xc5ced8),glass=mat(0x3f9be0,{transparent:true,opacity:.55}),yellow=mat(0xffb800);
+function box(w,h,d,m,x,y,z,par=G){const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=b.receiveShadow=true;par.add(b);return b}
+box(9,.3,9,mat(0x56708c),0,-.15,0);
+const grid=new THREE.GridHelper(14,28,0x4f8fd0,0x4f8fd0);grid.position.y=-.32;G.add(grid);
+const N=10,H=.65,floors=[];
+for(let i=0;i<N;i++){const f=new THREE.Group();
+for(const x of[-1.4,0,1.4])for(const z of[-1.1,1.1])box(.14,H,.14,concrete,x,H/2,z,f);
+box(3.2,.12,2.6,concrete,0,H,0,f);
+f.glass=box(2.8,H-.16,2.2,glass,0,H/2,0,f);f.position.y=i*H;G.add(f);floors.push(f)}
+const ghost=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.2,N*H,2.6,2,N,2)),new THREE.LineBasicMaterial({color:0x4f9fe8,transparent:true,opacity:.4}));
+ghost.position.y=N*H/2;G.add(ghost);
+box(.25,8.6,.25,yellow,-2.9,4.3,-1.5);
+const arm=new THREE.Group();arm.position.set(-2.9,8.5,-1.5);G.add(arm);
+box(6,.18,.18,yellow,2,0,0,arm);box(.8,.5,.5,concrete,-1,0,0,arm);
+const cable=box(.03,1,.03,concrete,3.2,-.5,0,arm),load=box(.8,.18,.5,yellow,3.2,-1,0,arm);
+let rot=.7,drag=null;
+stage.onpointerdown=e=>{drag=e.clientX;stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(drag!==null){rot+=(e.clientX-drag)*.01;drag=e.clientX}};
+stage.onpointerup=stage.onpointercancel=()=>drag=null;
+new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w)return;R.setSize(w,h);C.aspect=w/h;const k=Math.max(1,.95/C.aspect);C.position.set(0,9*k,17*k);C.lookAt(0,3.6,0);C.updateProjectionMatrix()}).observe(stage);
+let last=0;
+R.setAnimationLoop(t=>{const dt=Math.min(t-last,50);last=t;
+if(auto){p=Math.min(100,p+dt*.014);label();if(p>=100)auto=false}
+floors.forEach((f,i)=>{const k=Math.min(1,Math.max(0,p/100*(N+2)-i));f.visible=k>0;f.position.y=i*H+(1-k)*2;f.glass.visible=p/100*(N+2)-i>2});
+if(!calm&&drag===null)rot+=dt*.00008;G.rotation.y=rot;
+const s=calm?0:t/1000;arm.rotation.y=Math.sin(s*.4)*1.2;
+const len=1.4+Math.sin(s)*.6;cable.scale.y=len;cable.position.y=-len/2;load.position.y=-len;
+R.render(S,C)});
+}catch(e){stage.textContent='نمایش سه‌بعدی در این مرورگر در دسترس نیست.';p=100;label()}
+</script>
+</body>
+</html>
